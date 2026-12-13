@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, семья!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0b1026 0%, #1a2456 50%, #2c3e7a 100%);
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Снег */
+  .snow {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+  }
+
+  /* Звёзды */
+  .star {
+    position: fixed;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle 3s infinite alternate;
+    z-index: 0;
+  }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+
+  /* Шапка */
+  header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    background: linear-gradient(90deg, #ffd700, #ff6b6b, #4ecdc4, #ffd700);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+    margin-bottom: 1rem;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Ёлка */
+  .tree {
+    font-size: 5rem;
+    display: inline-block;
+    animation: sway 3s ease-in-out infinite;
+    margin: 1rem 0;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* Открытка */
+  .card {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 2rem auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  }
+
+  .card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin-bottom: 1rem;
+  }
+
+  .card .signature {
+    margin-top: 1.5rem;
+    font-style: italic;
+    color: #ffd700;
+    font-size: 1.1rem;
+  }
+
+  /* Контейнер кнопок */
+  .buttons {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+    max-width: 700px;
+  }
+
+  /* Кнопки */
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #0b1026;
+    background: linear-gradient(90deg, #ffd700, #ffb347);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.5);
+  }
+
+  /* Вторая кнопка — другой цвет */
+  .btn.alt {
+    background: linear-gradient(90deg, #4ecdc4, #38bdf8);
+  }
+  .btn.alt:hover {
+    box-shadow: 0 12px 30px rgba(78, 205, 196, 0.5);
+  }
+
+  /* Всплывающее поздравление */
+  .greeting {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10;
+    padding: 1rem;
+  }
+  .greeting.show { display: flex; }
+  .greeting-box {
+    background: #1a2456;
+    border: 2px solid #ffd700;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 500px;
+    animation: pop 0.5s ease;
+  }
+  @keyframes pop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .greeting-box h2 { color: #ffd700; font-size: 2rem; margin-bottom: 1rem; }
+  .greeting-box p { color: #e2e8f0; font-size: 1.1rem; line-height: 1.6; }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tree">🎄</div>
+  <h1>С Новым годом, семья!</h1>
+  <p class="subtitle">Пусть этот год принесёт тепло, радость и много счастливых моментов вместе</p>
+</header>
+
+<div class="card">
+  <p>Дорогие мои! 🎅</p>
+  <p>Новый год — это время чудес и волшебства. Хочу пожелать вам крепкого здоровья, исполнения самых заветных желаний и чтобы каждый день был наполнен улыбками и смехом.</p>
+  <p>Пусть в нашем доме всегда будет тепло и уют, а за столом — только близкие люди. Спасибо, что вы есть!</p>
+  <p class="signature">С любовью, ваша семья ❤️</p>
+</div>
+
+<div class="buttons">
+  <button class="btn" onclick="showGreeting(1)">🎁 Открыть подарок</button>
+  <button class="btn alt" onclick="showGreeting(2)">💌 Ещё поздравление</button>
+</div>
+
+<!-- Первое поздравление -->
+<div class="greeting" id="greeting1">
+  <div class="greeting-box">
+    <h2>🎉 С Новым годом! 🎉</h2>
+    <p>Пусть 2027 год будет щедрым на радость, удачу и добрые новости. Будьте счастливы и любимы!</p>
+  </div>
+</div>
+
+<!-- Второе поздравление -->
+<div class="greeting" id="greeting2">
+  <div class="greeting-box">
+    <h2>✨ Тёплые слова ✨</h2>
+    <p>Дорогие родные! Пусть каждый день нового года согревает вас любовью близких, а дом будет полон смеха и уюта. Мечты обязательно сбудутся — я в это верю! ❤️</p>
+  </div>
+</div>
+
+<footer>Сделано с любовью для самых близких ✨</footer>
+
+<script>
+  // Снег
+  const snowChars = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'snow';
+    s.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (Math.random() * 18 + 8) + 'px';
+    s.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    s.style.animationDelay = (Math.random() * 8) + 's';
+    s.style.opacity = Math.random() * 0.7 + 0.3;
+    document.body.appendChild(s);
+  }
+
+  // Звёзды
+  for (let i = 0; i < 40; i++) {
+    const st = document.createElement('div');
+    st.className = 'star';
+    const size = Math.random() * 3 + 1;
+    st.style.width = size + 'px';
+    st.style.height = size + 'px';
+    st.style.left = Math.random() * 100 + 'vw';
+    st.style.top = Math.random() * 100 + 'vh';
+    st.style.animationDelay = (Math.random() * 3) + 's';
+    document.body.appendChild(st);
+  }
+
+  // Показ поздравления по номеру
+  function showGreeting(n) {
+    document.getElementById('greeting' + n).classList.add('show');
+    for (let i = 0; i < 30; i++) {
+      setTimeout(createConfetti, i * 60);
+    }
+  }
+
+  // Конфетти
+  function createConfetti() {
+    const c = document.createElement('div');
+    const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#95e1d3', '#f38181'];
+    c.style.cssText = `
+      position: fixed;
+      width: 10px; height: 10px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      left: ${Math.random() * 100}vw;
+      top: -20px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      z-index: 99;
+      pointer-events: none;
+      transition: transform 3s ease-in, opacity 3s ease-in;
+    `;
+    document.body.appendChild(c);
+    requestAnimationFrame(() => {
+      c.style.transform = `translateY(110vh) rotate(${Math.random() * 720}deg)`;
+      c.style.opacity = '0';
+    });
+    setTimeout(() => c.remove(), 3200);
+  }
+
+  // Закрытие по клику
+  document.querySelectorAll('.greeting').forEach(g => {
+    g.addEventListener('click', function () {
+      this.classList.remove('show');
+    });
+  });
+</script>
+
+</body>
+</html>
